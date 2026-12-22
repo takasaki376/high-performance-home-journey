@@ -147,27 +147,6 @@ export default function AboutPage() {
           筆者プロフィール
         </h2>
         <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-          <div className="mb-4 flex items-center gap-4">
-            <div
-              aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xl font-bold text-white dark:bg-gray-100 dark:text-gray-900"
-            >
-              {profile.displayName.slice(0, 1)}
-            </div>
-            <div>
-              <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                {profile.displayName}
-              </p>
-              {profile.github && (
-                <Link
-                  href={profile.github}
-                  className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                >
-                  GitHub
-                </Link>
-              )}
-            </div>
-          </div>
           <p className="leading-relaxed whitespace-pre-line text-gray-700 dark:text-gray-300">
             {profile.longBio}
           </p>
