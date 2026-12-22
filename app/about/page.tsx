@@ -66,11 +66,10 @@ export default function AboutPage() {
         </h2>
         <div className="rounded-xl border border-gray-100 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900">
           <p className="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
-            このブログは、家づくりの意思決定プロセスを論理的に整理して発信することを目的としています。
+            このブログは、家づくりの意思決定プロセスと、高性能住宅に住んでからの実測を数字で整理して発信することを目的としています。
           </p>
           <p className="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
-            「マンションvs戸建て」「新築vs中古」「建売vs注文住宅」という最初の大きな選択から、土地選び、住宅性能の評価基準、そして高性能住宅（特にWELLNEST
-            HOME）という結論に至るまで── 自分自身の検討プロセスをドキュメント化しています。
+            「マンションvs戸建て」「新築vs中古」「建売vs注文住宅」という最初の大きな選択から、土地選び、住宅性能の評価基準、そして高性能住宅という結論に至るまでの検討プロセスをドキュメント化しています。現在は実際に高性能住宅に暮らし、室温・湿度・暖房の運用を記録しながら、住んで分かったことも発信しています。
           </p>
           <p className="leading-relaxed text-gray-700 dark:text-gray-300">
             単なる主観的な日記ではなく、ファクトとロジックで意思決定を整理する、知的な比較ブログを目指しています。

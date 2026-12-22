@@ -14,7 +14,7 @@ export default function Hero() {
       <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
         マンション vs 戸建て、新築 vs 中古、建売 vs 注文住宅──
         <br className="hidden sm:block" />
-        家づくりの意思決定プロセスを論理的に整理して発信するブログです。
+        家づくりの意思決定プロセスと、住んでからの実測を数字で整理するブログです。
       </p>
       <Link
         href="/about"

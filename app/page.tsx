@@ -11,7 +11,7 @@ import { categories } from '@/data/blog-data/categories'
 export const metadata: Metadata = {
   title: '私が高性能住宅を選ぶまで',
   description:
-    'マンションvs戸建て、新築vs中古、建売vs注文住宅、土地選び、住宅性能まで──家づくりの意思決定プロセスを論理的に整理するブログ',
+    'マンションvs戸建て、新築vs中古、建売vs注文住宅、土地選び、住宅性能まで──家づくりの意思決定プロセスと、高性能住宅に住んでからの室温・湿度・暖房の実測を数字で整理するブログ',
 }
 
 const DECISION_STEPS = [

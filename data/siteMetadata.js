@@ -4,7 +4,7 @@ const siteMetadata = {
   author: 'takasaki',
   headerTitle: '高性能住宅への道',
   description:
-    'マンションvs戸建て、新築vs中古、建売vs注文住宅、土地選び、住宅性能まで──家づくりの意思決定プロセスを論理的に整理するブログ',
+    'マンションvs戸建て、新築vs中古、建売vs注文住宅、土地選び、住宅性能まで──家づくりの意思決定プロセスと、高性能住宅に住んでからの室温・湿度・暖房の実測を数字で整理するブログ',
   language: 'ja',
   theme: 'system',
   siteUrl: 'https://high-performance-home-journey.vercel.app',
