@@ -6,18 +6,13 @@ import { useCallback } from 'react'
 interface FilterPanelProps {
   categories: string[]
   tags: string[]
-  selectedCategory: string
-  selectedTag: string
 }
 
-export default function FilterPanel({
-  categories,
-  tags,
-  selectedCategory,
-  selectedTag,
-}: FilterPanelProps) {
+export default function FilterPanel({ categories, tags }: FilterPanelProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const selectedCategory = searchParams.get('category') ?? ''
+  const selectedTag = searchParams.get('tag') ?? ''
 
   const updateFilter = useCallback(
     (key: string, value: string) => {
@@ -28,13 +23,13 @@ export default function FilterPanel({
         params.delete(key)
       }
       const queryString = params.toString()
-      router.push(queryString ? `/posts?${queryString}` : '/posts')
+      router.push(queryString ? `/posts?${queryString}` : '/posts', { scroll: false })
     },
     [router, searchParams]
   )
 
   const clearFilters = () => {
-    router.push('/posts')
+    router.push('/posts', { scroll: false })
   }
 
   const hasActiveFilter = selectedCategory || selectedTag
@@ -53,7 +48,6 @@ export default function FilterPanel({
         )}
       </div>
 
-      {/* Category filter */}
       <div className="mb-6">
         <h3 className="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">カテゴリ</h3>
         <div className="flex flex-wrap gap-2">
@@ -73,7 +67,6 @@ export default function FilterPanel({
         </div>
       </div>
 
-      {/* Tag filter */}
       <div>
         <h3 className="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">タグ</h3>
         <div className="flex flex-wrap gap-2">

@@ -1,13 +1,13 @@
 import NextImage from 'next/image'
 import Link from './Link'
-import type { Post } from '@/data/blog-data/types'
+import type { PostSummary } from '@/data/blog-data/types'
 
 interface PostCardProps {
-  post: Post
+  post: PostSummary
 }
 
 export default function PostCard({ post }: PostCardProps) {
-  const publishedDate = new Date(post.publishedAt).toLocaleDateString('ja-JP', {
+  const publishedDate = new Date(post.date).toLocaleDateString('ja-JP', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -19,13 +19,19 @@ export default function PostCard({ post }: PostCardProps) {
         href={`/posts/${post.slug}`}
         className="relative block h-48 overflow-hidden rounded-t-xl"
       >
-        <NextImage
-          src={post.coverImage}
-          alt={post.title}
-          fill
-          className="object-cover transition duration-300 group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
+        {post.coverImage ? (
+          <NextImage
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            className="object-cover transition duration-300 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-gray-100 px-6 text-center text-sm font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+            {post.category}
+          </div>
+        )}
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-2">
@@ -43,7 +49,7 @@ export default function PostCard({ post }: PostCardProps) {
           </Link>
         </h3>
         <p className="line-clamp-3 flex-1 text-sm text-gray-500 dark:text-gray-400">
-          {post.excerpt}
+          {post.summary}
         </p>
         <div className="mt-1 flex flex-wrap gap-1">
           {post.tags.slice(0, 3).map((tag) => (
@@ -56,7 +62,7 @@ export default function PostCard({ post }: PostCardProps) {
           ))}
         </div>
         <div className="mt-2 flex items-center justify-between text-xs text-gray-400">
-          <time dateTime={post.publishedAt}>{publishedDate}</time>
+          <time dateTime={post.date}>{publishedDate}</time>
           <Link
             href={`/posts/${post.slug}`}
             className="text-primary-500 hover:text-primary-600 font-medium"

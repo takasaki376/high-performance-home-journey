@@ -1,18 +1,16 @@
 import Link from './Link'
 import ProfileCard from './ProfileCard'
 import { categories } from '@/data/blog-data/categories'
-import { getAllTags, getFeaturedPosts } from '@/data/blog-data/posts'
+import { allTags } from '@/data/blog-data/types'
+import { getFeaturedPosts } from '@/lib/posts'
 
 export default function Sidebar() {
-  const tags = getAllTags()
   const featuredPosts = getFeaturedPosts().slice(0, 5)
 
   return (
     <aside className="space-y-8">
-      {/* Profile */}
       <ProfileCard />
 
-      {/* Categories */}
       <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
         <h3 className="mb-4 font-bold text-gray-900 dark:text-gray-100">カテゴリ</h3>
         <ul className="space-y-2">
@@ -29,11 +27,10 @@ export default function Sidebar() {
         </ul>
       </div>
 
-      {/* Tags */}
       <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
         <h3 className="mb-4 font-bold text-gray-900 dark:text-gray-100">タグ</h3>
         <div className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
+          {allTags.map((tag) => (
             <Link
               key={tag}
               href={`/posts?tag=${encodeURIComponent(tag)}`}
@@ -45,22 +42,23 @@ export default function Sidebar() {
         </div>
       </div>
 
-      {/* Featured Posts */}
-      <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-        <h3 className="mb-4 font-bold text-gray-900 dark:text-gray-100">おすすめ記事</h3>
-        <ul className="space-y-3">
-          {featuredPosts.map((post) => (
-            <li key={post.slug}>
-              <Link
-                href={`/posts/${post.slug}`}
-                className="hover:text-primary-500 dark:hover:text-primary-400 text-sm leading-snug text-gray-700 transition dark:text-gray-300"
-              >
-                {post.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {featuredPosts.length > 0 && (
+        <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+          <h3 className="mb-4 font-bold text-gray-900 dark:text-gray-100">おすすめ記事</h3>
+          <ul className="space-y-3">
+            {featuredPosts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={`/posts/${post.slug}`}
+                  className="hover:text-primary-500 dark:hover:text-primary-400 text-sm leading-snug text-gray-700 transition dark:text-gray-300"
+                >
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </aside>
   )
 }

@@ -26,20 +26,36 @@ export type Tag =
   | '屋根'
   | 'メンテナンス'
 
-export interface Post {
+export const allTags: Tag[] = [
+  '修繕費',
+  '管理費',
+  '専有部分',
+  '両手取引',
+  '擁壁',
+  '高低差',
+  '契約書',
+  '断熱',
+  '気密',
+  'UA値',
+  'BEI',
+  '資産価値',
+  '外壁',
+  '屋根',
+  'メンテナンス',
+]
+
+/** Serializable summary of a published MDX post, safe to pass to client components. */
+export interface PostSummary {
   slug: string
   title: string
-  excerpt: string
-  coverImage: string
-  publishedAt: string
-  updatedAt?: string
-  category: Category
-  tags: Tag[]
+  summary: string
+  coverImage?: string
+  date: string
+  lastmod?: string
+  category: string
+  tags: string[]
   featured: boolean
-  draft: boolean
-  readingTime: number // minutes
-  author: string
-  content: string
+  readingTime: number // minutes, rounded up
 }
 
 export interface CategoryInfo {
@@ -49,18 +65,10 @@ export interface CategoryInfo {
   count?: number
 }
 
-export interface TagInfo {
-  slug: string
-  label: Tag
-  count?: number
-}
-
 export interface Profile {
   name: string
   displayName: string
   bio: string
   longBio: string
-  avatar: string
-  twitter?: string
   github?: string
 }

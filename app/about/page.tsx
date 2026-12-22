@@ -1,5 +1,4 @@
 import { Metadata } from 'next'
-import NextImage from 'next/image'
 import Link from '@/components/Link'
 import { profile } from '@/data/blog-data/profile'
 import { categories } from '@/data/blog-data/categories'
@@ -150,13 +149,12 @@ export default function AboutPage() {
         </h2>
         <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
           <div className="mb-4 flex items-center gap-4">
-            <NextImage
-              src={profile.avatar}
-              alt={profile.displayName}
-              width={64}
-              height={64}
-              className="rounded-full object-cover"
-            />
+            <div
+              aria-hidden="true"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xl font-bold text-white dark:bg-gray-100 dark:text-gray-900"
+            >
+              {profile.displayName.slice(0, 1)}
+            </div>
             <div>
               <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
                 {profile.displayName}

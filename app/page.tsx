@@ -5,7 +5,7 @@ import PostCard from '@/components/PostCard'
 import ProfileCard from '@/components/ProfileCard'
 import CTASection from '@/components/CTASection'
 import Link from '@/components/Link'
-import { getFeaturedPosts, getLatestPosts } from '@/data/blog-data/posts'
+import { getFeaturedPosts, getLatestPosts } from '@/lib/posts'
 import { categories } from '@/data/blog-data/categories'
 
 export const metadata: Metadata = {
@@ -109,21 +109,29 @@ export default function HomePage() {
           title="おすすめ記事"
           subtitle="このブログを初めて読む方にお勧めの記事です"
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredPosts.slice(0, 6).map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
-        </div>
+        {featuredPosts.length === 0 ? (
+          <p className="text-sm text-gray-500 dark:text-gray-400">記事は準備中です。</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredPosts.slice(0, 6).map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Latest posts */}
       <section className="border-t border-gray-100 py-12 dark:border-gray-800">
         <SectionHeading title="新着記事" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {latestPosts.map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
-        </div>
+        {latestPosts.length === 0 ? (
+          <p className="text-sm text-gray-500 dark:text-gray-400">記事は準備中です。</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {latestPosts.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Profile CTA */}

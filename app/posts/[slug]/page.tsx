@@ -1,52 +1,79 @@
+import 'css/prism.css'
+import 'katex/dist/katex.css'
+
 import { Metadata } from 'next'
 import NextImage from 'next/image'
 import { notFound } from 'next/navigation'
+import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import Breadcrumb from '@/components/Breadcrumb'
+import { components } from '@/components/MDXComponents'
 import PostCard from '@/components/PostCard'
 import Sidebar from '@/components/Sidebar'
 import Link from '@/components/Link'
-import { getPostBySlug, getRelatedPosts, posts } from '@/data/blog-data/posts'
+import siteMetadata from '@/data/siteMetadata'
+import { getPublishedPostBySlug, getPublishedPosts, getRelatedPosts } from '@/lib/posts'
 
 interface PostPageProps {
   params: Promise<{ slug: string }>
 }
 
-export async function generateStaticParams() {
-  return posts.filter((p) => !p.draft).map((p) => ({ slug: p.slug }))
+// Only published posts are generated; drafts and unknown slugs return 404.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getPublishedPosts().map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = getPublishedPostBySlug(slug)
   if (!post) return {}
+  const images =
+    Array.isArray(post.images) && post.images.length > 0 ? post.images : [siteMetadata.socialBanner]
   return {
     title: post.title,
-    description: post.excerpt,
+    description: post.summary,
+    alternates: {
+      canonical: post.canonicalUrl ?? `${siteMetadata.siteUrl}/posts/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
-      images: [post.coverImage],
+      description: post.summary,
+      siteName: siteMetadata.title,
+      locale: 'ja_JP',
       type: 'article',
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
+      publishedTime: post.date,
+      modifiedTime: post.lastmod || post.date,
+      url: `${siteMetadata.siteUrl}/posts/${post.slug}`,
+      images,
+      authors: [siteMetadata.author],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.summary,
+      images,
     },
   }
 }
 
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = getPublishedPostBySlug(slug)
   if (!post) notFound()
 
   const relatedPosts = getRelatedPosts(post, 3)
+  const coverImage =
+    Array.isArray(post.images) && post.images.length > 0 ? post.images[0] : undefined
+  const readingTime = Math.max(1, Math.ceil(post.readingTime?.minutes ?? 1))
 
-  const publishedDate = new Date(post.publishedAt).toLocaleDateString('ja-JP', {
+  const publishedDate = new Date(post.date).toLocaleDateString('ja-JP', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   })
-  const updatedDate = post.updatedAt
-    ? new Date(post.updatedAt).toLocaleDateString('ja-JP', {
+  const updatedDate = post.lastmod
+    ? new Date(post.lastmod).toLocaleDateString('ja-JP', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -55,8 +82,11 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <div className="py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(post.structuredData) }}
+      />
       <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
-        {/* Main article */}
         <div>
           <Breadcrumb
             items={[
@@ -71,19 +101,19 @@ export default async function PostPage({ params }: PostPageProps) {
           />
 
           <article>
-            {/* Cover image */}
-            <div className="relative mb-8 h-64 w-full overflow-hidden rounded-xl sm:h-80 md:h-96">
-              <NextImage
-                src={post.coverImage}
-                alt={post.title}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 70vw"
-                priority
-              />
-            </div>
+            {coverImage && (
+              <div className="relative mb-8 h-64 w-full overflow-hidden rounded-xl sm:h-80 md:h-96">
+                <NextImage
+                  src={coverImage}
+                  alt={post.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 70vw"
+                  priority
+                />
+              </div>
+            )}
 
-            {/* Meta */}
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <Link
                 href={`/posts?category=${encodeURIComponent(post.category)}`}
@@ -92,20 +122,18 @@ export default async function PostPage({ params }: PostPageProps) {
                 {post.category}
               </Link>
               <div className="flex items-center gap-2 text-xs text-gray-400">
-                <time dateTime={post.publishedAt}>公開: {publishedDate}</time>
-                {updatedDate && <time dateTime={post.updatedAt}>更新: {updatedDate}</time>}
-                <span>{post.readingTime}分で読める</span>
+                <time dateTime={post.date}>公開: {publishedDate}</time>
+                {updatedDate && <time dateTime={post.lastmod}>更新: {updatedDate}</time>}
+                <span>{readingTime}分で読める</span>
               </div>
             </div>
 
-            {/* Title */}
             <h1 className="mb-6 text-2xl leading-tight font-extrabold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
               {post.title}
             </h1>
 
-            {/* Tags */}
             <div className="mb-8 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
+              {(post.tags ?? []).map((tag) => (
                 <Link
                   key={tag}
                   href={`/posts?tag=${encodeURIComponent(tag)}`}
@@ -116,55 +144,23 @@ export default async function PostPage({ params }: PostPageProps) {
               ))}
             </div>
 
-            {/* Body */}
             <div className="prose prose-gray dark:prose-invert max-w-none">
-              {post.content.split('\n').map((line, i) => {
-                if (line.startsWith('## ')) {
-                  return (
-                    <h2
-                      key={i}
-                      className="mt-8 mb-4 text-xl font-bold text-gray-900 dark:text-gray-100"
-                    >
-                      {line.replace('## ', '')}
-                    </h2>
-                  )
-                }
-                if (
-                  line.startsWith('1. ') ||
-                  line.startsWith('2. ') ||
-                  line.startsWith('3. ') ||
-                  line.startsWith('4. ')
-                ) {
-                  return (
-                    <li key={i} className="ml-4 text-gray-700 dark:text-gray-300">
-                      {line.replace(/^\d+\. /, '')}
-                    </li>
-                  )
-                }
-                if (line.trim() === '') return <br key={i} />
-                return (
-                  <p key={i} className="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
-                    {line}
-                  </p>
-                )
-              })}
+              <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
             </div>
           </article>
 
-          {/* Related posts */}
           {relatedPosts.length > 0 && (
             <section className="mt-12 border-t border-gray-100 pt-10 dark:border-gray-800">
               <h2 className="mb-6 text-xl font-bold text-gray-900 dark:text-gray-100">関連記事</h2>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {relatedPosts.map((p) => (
-                  <PostCard key={p.slug} post={p} />
+                {relatedPosts.map((related) => (
+                  <PostCard key={related.slug} post={related} />
                 ))}
               </div>
             </section>
           )}
         </div>
 
-        {/* Sidebar */}
         <div className="hidden lg:block">
           <Sidebar />
         </div>

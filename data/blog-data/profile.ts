@@ -13,6 +13,5 @@ export const profile: Profile = {
 現在は高性能住宅（特に断熱・気密性能を重視した住宅）に絞って検討中。
 WELLNEST HOMEをはじめとする高断熱住宅メーカーを研究しています。
   `.trim(),
-  avatar: 'https://picsum.photos/seed/profile/200/200',
   github: 'https://github.com/takasaki376',
 }
