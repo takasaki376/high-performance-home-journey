@@ -12,7 +12,6 @@ export type Category =
 export type Tag =
   | '修繕費'
   | '管理費'
-  | '専有部分'
   | '両手取引'
   | '擁壁'
   | '高低差'
@@ -29,7 +28,6 @@ export type Tag =
 export const allTags: Tag[] = [
   '修繕費',
   '管理費',
-  '専有部分',
   '両手取引',
   '擁壁',
   '高低差',
