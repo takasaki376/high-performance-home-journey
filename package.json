@@ -62,11 +62,16 @@
   },
   "lint-staged": {
     "*.+(js|jsx|ts|tsx)": [
-      "yarn eslint --fix"
+      "bunx eslint --fix"
     ],
     "*.+(js|jsx|ts|tsx|json|css|md|mdx)": [
-      "yarn prettier --write"
+      "bunx prettier --write"
     ]
   },
-  "packageManager": "yarn@3.6.1"
+  "trustedDependencies": [
+    "contentlayer2",
+    "esbuild",
+    "protobufjs"
+  ],
+  "packageManager": "bun@1.4.4"
 }

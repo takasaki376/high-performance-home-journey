@@ -9,14 +9,15 @@
 
 ## 開発
 
-パッケージマネージャーは yarn 3.6.1（`packageManager` 参照）です。
+パッケージマネージャーは bun です。バージョンは `mise.toml` で固定しています。
 
 ```bash
-yarn install
-yarn dev      # 開発サーバー
-yarn build    # 本番ビルド（RSS生成含む）
-yarn lint     # ESLint
-yarn typecheck
+mise install  # bun を導入（初回のみ）
+bun install
+bun run dev      # 開発サーバー
+bun run build    # 本番ビルド（RSS生成含む）
+bun run lint     # ESLint
+bun run typecheck
 ```
 
 ## 記事の書き方
