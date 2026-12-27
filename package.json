@@ -62,10 +62,10 @@
   },
   "lint-staged": {
     "*.+(js|jsx|ts|tsx)": [
-      "bunx eslint --fix"
+      "eslint --fix"
     ],
     "*.+(js|jsx|ts|tsx|json|css|md|mdx)": [
-      "bunx prettier --write"
+      "prettier --write"
     ]
   },
   "trustedDependencies": [
