@@ -23,10 +23,10 @@ export function toPostSummary(post: Blog): PostSummary {
   }
 }
 
-/** Published posts only, newest first. Drafts are excluded everywhere. */
+/** Published posts, newest first. Drafts are included only in development. */
 export function getPublishedPosts(): Blog[] {
   return allBlogs
-    .filter((post) => post.draft !== true)
+    .filter((post) => process.env.NODE_ENV === 'development' || post.draft !== true)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
