@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
+  verification: {
+    google: 'vCPvmIBSh3kJNVOrTs1Pr9_1qXdKjGKy0BYj7TWNt3c',
+  },
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
