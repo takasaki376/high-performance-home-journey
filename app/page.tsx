@@ -62,29 +62,18 @@ export default function HomePage() {
       {/* Hero */}
       <Hero />
 
-      {/* Decision steps */}
+      {/* Latest posts */}
       <section className="border-t border-gray-100 py-12 dark:border-gray-800">
-        <SectionHeading
-          title="家づくりの比較検討ステップ"
-          subtitle="このブログでは以下の順番で意思決定プロセスを整理しています"
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DECISION_STEPS.map((s) => (
-            <Link
-              key={s.step}
-              href={s.href}
-              className="group rounded-xl border border-gray-100 bg-white p-5 transition hover:border-gray-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-600"
-            >
-              <span className="mb-2 inline-block text-xs font-bold text-gray-400">
-                STEP {s.step}
-              </span>
-              <h3 className="group-hover:text-primary-600 dark:group-hover:text-primary-400 text-base font-bold text-gray-900 dark:text-gray-100">
-                {s.title}
-              </h3>
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{s.desc}</p>
-            </Link>
-          ))}
-        </div>
+        <SectionHeading title="新着記事" />
+        {latestPosts.length === 0 ? (
+          <p className="text-sm text-gray-500 dark:text-gray-400">記事は準備中です。</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {latestPosts.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Category cards */}
@@ -101,20 +90,6 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
-
-      {/* Latest posts */}
-      <section className="border-t border-gray-100 py-12 dark:border-gray-800">
-        <SectionHeading title="新着記事" />
-        {latestPosts.length === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400">記事は準備中です。</p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {latestPosts.map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
-          </div>
-        )}
       </section>
 
       {/* Featured posts */}
