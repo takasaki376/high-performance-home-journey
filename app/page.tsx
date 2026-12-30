@@ -19,37 +19,37 @@ const DECISION_STEPS = [
     step: 1,
     title: 'マンション vs 戸建て',
     desc: 'コスト・管理・資産性・自由度で比較する',
-    category: '私の住まい選び',
+    href: '/posts/mansion-vs-kodate-how-to-decide',
   },
   {
     step: 2,
     title: '新築 vs 中古',
     desc: '価格・性能・立地・リスクの観点で整理する',
-    category: '私の住まい選び',
+    href: '/posts/shinchiku-vs-chuko-thinking',
   },
   {
     step: 3,
     title: '建売 vs 注文住宅',
     desc: 'コスト・自由度・品質・スケジュールで判断する',
-    category: '私の住まい選び',
+    href: '/posts/tateuri-vs-chukko-order',
   },
   {
     step: 4,
     title: '土地選び',
     desc: '立地・形状・法規制・地盤・擁壁を確認する',
-    category: '私の住まい選び',
+    href: '/posts/ryote-torihiki-risk',
   },
   {
     step: 5,
     title: '住宅性能',
     desc: '断熱・気密・UA値・BEIで性能を評価する',
-    category: '住宅性能',
+    href: '/posts?category=' + encodeURIComponent('住宅性能'),
   },
   {
     step: 6,
     title: '高性能住宅という結論',
     desc: 'WELLNEST HOMEをはじめとする高性能住宅の価値観',
-    category: 'WELLNEST HOME',
+    href: '/posts?category=' + encodeURIComponent('WELLNEST HOME'),
   },
 ]
 
@@ -72,7 +72,7 @@ export default function HomePage() {
           {DECISION_STEPS.map((s) => (
             <Link
               key={s.step}
-              href={`/posts?category=${encodeURIComponent(s.category)}`}
+              href={s.href}
               className="group rounded-xl border border-gray-100 bg-white p-5 transition hover:border-gray-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-600"
             >
               <span className="mb-2 inline-block text-xs font-bold text-gray-400">
@@ -103,6 +103,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Latest posts */}
+      <section className="border-t border-gray-100 py-12 dark:border-gray-800">
+        <SectionHeading title="新着記事" />
+        {latestPosts.length === 0 ? (
+          <p className="text-sm text-gray-500 dark:text-gray-400">記事は準備中です。</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {latestPosts.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Featured posts */}
       <section className="border-t border-gray-100 py-12 dark:border-gray-800">
         <SectionHeading
@@ -114,20 +128,6 @@ export default function HomePage() {
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredPosts.slice(0, 6).map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Latest posts */}
-      <section className="border-t border-gray-100 py-12 dark:border-gray-800">
-        <SectionHeading title="新着記事" />
-        {latestPosts.length === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400">記事は準備中です。</p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {latestPosts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
           </div>
