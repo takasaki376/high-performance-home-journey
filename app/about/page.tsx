@@ -19,25 +19,25 @@ const READING_ORDER = [
   {
     step: 2,
     title: 'マンション vs 戸建てを比較する',
-    href: '/posts?category=マンションと戸建て',
+    href: '/posts?category=私の住まい選び',
     desc: 'コスト・管理・資産性・自由度の観点から比較',
   },
   {
     step: 3,
     title: '新築 vs 中古を比較する',
-    href: '/posts?category=新築と中古',
+    href: '/posts?category=私の住まい選び',
     desc: '価格・性能・立地・リスクで整理する',
   },
   {
     step: 4,
     title: '建売 vs 注文住宅を比較する',
-    href: '/posts?category=建売と注文住宅',
+    href: '/posts?category=私の住まい選び',
     desc: 'コスト・自由度・品質で判断する',
   },
   {
     step: 5,
     title: '土地選びを学ぶ',
-    href: '/posts?category=土地選び',
+    href: '/posts?category=私の住まい選び',
     desc: '立地・形状・地盤・擁壁・法規制を確認する',
   },
   {
