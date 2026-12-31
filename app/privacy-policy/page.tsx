@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 }
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = '2025年3月1日'
+  const lastUpdated = '2026年12月31日'
 
   return (
     <div className="mx-auto max-w-3xl py-8">
@@ -37,8 +37,8 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">広告について</h2>
           <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-            当ブログでは、将来的にGoogle
-            AdSenseや各種アフィリエイトプログラムを利用する可能性があります。これらの広告配信業者はCookieを使用して広告を配信する場合があります。
+            当ブログでは、Google
+            AdSenseなどの第三者配信の広告サービスを利用する場合があります。Googleを含む第三者配信事業者は、Cookieを使用して、ユーザーが当ブログや他のウェブサイトに過去にアクセスした際の情報に基づいた広告を配信します。Googleが広告Cookieを使用することにより、ユーザーが当ブログや他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告をユーザーに表示できます。ユーザーは、Googleの広告設定（https://adssettings.google.com/）でパーソナライズ広告を無効にできます。また、第三者配信事業者のCookieを無効にする方法については、各事業者のウェブサイトをご確認ください。
           </p>
         </section>
 
