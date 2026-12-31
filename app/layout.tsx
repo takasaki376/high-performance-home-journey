@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   verification: {
     google: 'vCPvmIBSh3kJNVOrTs1Pr9_1qXdKjGKy0BYj7TWNt3c',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-8513966754904175',
+  },
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
@@ -83,6 +86,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8513966754904175"
+        crossOrigin="anonymous"
+      />
       <GoogleTagManager gtmId="GTM-W346HKPG" />
       <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
         <ThemeProviders>
