@@ -10,42 +10,15 @@ export const metadata: Metadata = {
 }
 
 const READING_ORDER = [
-  {
-    step: 1,
-    title: '家づくりの全体像を把握する',
-    href: '/posts?category=家づくり全体像',
-    desc: 'まず大枠のフローと意思決定の順序を理解する',
-  },
-  {
-    step: 2,
-    title: 'マンション vs 戸建てを比較する',
-    href: '/posts?category=私の住まい選び',
-    desc: 'コスト・管理・資産性・自由度の観点から比較',
-  },
-  {
-    step: 3,
-    title: '新築 vs 中古を比較する',
-    href: '/posts?category=私の住まい選び',
-    desc: '価格・性能・立地・リスクで整理する',
-  },
-  {
-    step: 4,
-    title: '建売 vs 注文住宅を比較する',
-    href: '/posts?category=私の住まい選び',
-    desc: 'コスト・自由度・品質で判断する',
-  },
-  {
-    step: 5,
-    title: '土地選びを学ぶ',
-    href: '/posts?category=私の住まい選び',
-    desc: '立地・形状・地盤・擁壁・法規制を確認する',
-  },
-  {
-    step: 6,
-    title: '住宅性能を理解する',
-    href: '/posts?category=住宅性能',
-    desc: '断熱・気密・UA値・BEIなどの性能指標を学ぶ',
-  },
+  { step: 1, title: '家づくりの全体像と意思決定の順序', href: '/posts/home-building-overall-picture/', desc: '家づくりで決めた順番と全体像' },
+  { step: 2, title: '賃貸vs持ち家、家賃と同じ支払いで家を持てるのか', href: '/posts/rent-vs-own/', desc: '家賃と同じ支払いで得られる価値を考えた' },
+  { step: 3, title: 'マンションvs戸建て、どう考えればいいか', href: '/posts/mansion-vs-kodate-how-to-decide/', desc: '管理費、修繕、自分でコントロールできる範囲を比べた' },
+  { step: 4, title: '40年間のコスト試算、賃貸・マンション・戸建てを比べた', href: '/posts/cost-simulation-40-years/', desc: '当時検討していた選択肢を40年で試算した' },
+  { step: 5, title: '戸建ての新築と中古、何を基準に選ぶか', href: '/posts/shinchiku-vs-chuko-thinking/', desc: '気密性能が分からない中古を選ばなかった理由' },
+  { step: 6, title: 'ローコスト住宅と高性能住宅、トータルコストでは大差ない', href: '/posts/low-cost-vs-high-performance/', desc: 'イニシャルコストとランニングコストで比べた' },
+  { step: 7, title: '住宅会社選び、快適性と40年後の建物価値を考えた', href: '/posts/housing-company-selection/', desc: '最終候補2社から選んだ理由とリスク' },
+  { step: 8, title: '住宅ローンの銀行選び、金利だけでなく実際に進められるかで決めた', href: '/posts/housing-loan-bank-selection/', desc: '5行を比べ、実際に手続きを進められる銀行を選んだ' },
+  { step: 9, title: '土地選びは、仲介に入ってもらう人を先に決める', href: '/posts/ryote-torihiki-risk/', desc: '仲介の立場と、土地購入で実際に助けられたこと' },
 ]
 
 export default function AboutPage() {
@@ -69,7 +42,7 @@ export default function AboutPage() {
             このブログは、家づくりの意思決定プロセスと、高性能住宅に住んでからの実測を数字で整理して発信することを目的としています。
           </p>
           <p className="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
-            「マンションvs戸建て」「新築vs中古」「建売vs注文住宅」という最初の大きな選択から、土地選び、住宅性能の評価基準、そして高性能住宅という結論に至るまでの検討プロセスをドキュメント化しています。現在は実際に高性能住宅に暮らし、室温・湿度・暖房の運用を記録しながら、住んで分かったことも発信しています。
+            賃貸か持ち家か、マンションか戸建てか、新築か中古か、ローコストか高性能かという選択から、住宅会社、住宅ローンの銀行、土地を決めるまでの検討プロセスをドキュメント化しています。現在は実際に高性能住宅に暮らし、室温・湿度・暖房の運用を記録しながら、住んで分かったことも発信しています。
           </p>
           <p className="leading-relaxed text-gray-700 dark:text-gray-300">
             単なる主観的な日記ではなく、ファクトとロジックで意思決定を整理する、知的な比較ブログを目指しています。
