@@ -15,6 +15,9 @@ export default function Footer() {
           <Link href="/about" className="hover:text-gray-700 dark:hover:text-gray-300">
             このブログについて
           </Link>
+          <Link href="/contact" className="hover:text-gray-700 dark:hover:text-gray-300">
+            お問い合わせ
+          </Link>
           <Link href="/privacy-policy" className="hover:text-gray-700 dark:hover:text-gray-300">
             プライバシーポリシー
           </Link>
