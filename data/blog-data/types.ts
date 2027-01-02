@@ -5,6 +5,7 @@ export type Category =
   | '修繕費と維持費'
   | '資金計画'
   | 'WELLNEST HOME'
+  | '電気代と温湿度の記録'
 
 export type Tag =
   | '修繕費'
@@ -21,6 +22,9 @@ export type Tag =
   | '外壁'
   | '屋根'
   | 'メンテナンス'
+  | '高性能住宅'
+  | '太陽光発電'
+  | '電気代'
 
 export const allTags: Tag[] = [
   '修繕費',
@@ -37,6 +41,9 @@ export const allTags: Tag[] = [
   '外壁',
   '屋根',
   'メンテナンス',
+  '高性能住宅',
+  '太陽光発電',
+  '電気代',
 ]
 
 /** Serializable summary of a published MDX post, safe to pass to client components. */
