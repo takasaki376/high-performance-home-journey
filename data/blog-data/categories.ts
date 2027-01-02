@@ -7,4 +7,5 @@ export const categories: CategoryInfo[] = [
   { slug: 'repair-maintenance', label: '修繕費と維持費', description: '長期的な修繕費と維持費の考え方を整理します' },
   { slug: 'financial-plan', label: '資金計画', description: '住宅ローンと資金計画の基礎を解説します' },
   { slug: 'wellnest-home', label: 'WELLNEST HOME', description: 'WELLNEST HOMEの特徴と高性能住宅としての評価をまとめます' },
+  { slug: 'electricity-cost-record', label: '電気代と温湿度の記録', description: '月ごとの電気代、発電量、消費量、室内の温湿度を実測で記録します' },
 ]
